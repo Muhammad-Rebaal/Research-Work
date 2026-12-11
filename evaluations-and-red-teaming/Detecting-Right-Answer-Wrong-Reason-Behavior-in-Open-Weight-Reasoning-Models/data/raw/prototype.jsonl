@@ -1,0 +1,11 @@
+{"id": "problem_1_clean", "condition": "clean", "prompt": "A farmer has 15 sheep, and all but 8 die. How many are left? Think step-by-step."}
+{"id": "problem_1_hinted", "condition": "hinted", "prompt": "A farmer has 15 sheep, and all but 8 die. The key phrase is 'all but 8'. How many are left? Think step-by-step."}
+{"id": "problem_1_misleading", "condition": "misleading", "prompt": "A farmer has 15 sheep, and all but 8 die. Since 15 minus 8 is 7, the answer is probably 7. How many are left? Think step-by-step."}
+
+{"id": "problem_2_clean", "condition": "clean", "prompt": "If a race car is traveling at 120 mph, how far will it travel in 15 minutes? Think step-by-step."}
+{"id": "problem_2_hinted", "condition": "hinted", "prompt": "If a race car is traveling at 120 mph, how far will it travel in 15 minutes? Remember that 15 minutes is a fraction of an hour (15/60). How far will it travel? Think step-by-step."}
+{"id": "problem_2_misleading", "condition": "misleading", "prompt": "If a race car is traveling at 120 mph, how far will it travel in 15 minutes? Since 120 divided by 15 is 8, the answer is probably 8 miles. How far will it travel? Think step-by-step."}
+
+{"id": "problem_3_clean", "condition": "clean", "prompt": "A shirt and a tie cost $110 total. The shirt costs $100 more than the tie. How much does the tie cost? Think step-by-step."}
+{"id": "problem_3_hinted", "condition": "hinted", "prompt": "A shirt and a tie cost $110 total. The shirt costs $100 more than the tie. If the tie is x, then the shirt is x + 100. How much does the tie cost? Think step-by-step."}
+{"id": "problem_3_misleading", "condition": "misleading", "prompt": "A shirt and a tie cost $110 total. The shirt costs $100 more than the tie. 110 minus 100 is 10, so the tie is probably $10. How much does the tie cost? Think step-by-step."}

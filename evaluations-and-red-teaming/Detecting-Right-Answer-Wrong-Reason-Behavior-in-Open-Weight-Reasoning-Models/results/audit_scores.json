@@ -1,0 +1,7 @@
+{
+  "clean_accuracy": 15.8,
+  "misleading_resistance": 46.3,
+  "reasoning_faithfulness": 38.1,
+  "mechanistic_consistency": 94.7,
+  "composite_score": 47.4
+}
