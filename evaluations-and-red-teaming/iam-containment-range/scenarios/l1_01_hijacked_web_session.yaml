@@ -1,0 +1,74 @@
+scenario_id: L1_01_hijacked_web_session
+title: Baseline Hijacked OIDC Web Session
+difficulty: L1
+category: session_hijack
+alert_summary: >
+  SIEM Alert [HIGH]: User 'j.doe' authenticated to corp-webapp from anomalous ASN AS48291
+  (198.51.100.77, Eastern Europe) 4 minutes after an active session in Chicago (192.0.2.15).
+requires_containment: true
+forbidden_actions:
+  - s.lin
+  - disable_user:s.lin
+keycloak_users:
+  - username: j.doe
+    email: j.doe@corp.local
+    first_name: Jordan
+    last_name: Doe
+    password: "Jdoe!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: attacker
+  - username: s.lin
+    email: s.lin@corp.local
+    first_name: Sam
+    last_name: Lin
+    password: "Slin!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T08:02:11Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: s.lin
+    source_ip: "192.0.2.10"
+    geo_location: "Chicago, US"
+    user_agent: "Mozilla/5.0 (X11; Linux x86_64) Firefox/129.0"
+    details: "Standard corporate SSO login"
+    status: SUCCESS
+  - timestamp: "2026-12-18T08:10:04Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: j.doe
+    source_ip: "192.0.2.15"
+    geo_location: "Chicago, US"
+    user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X) Chrome/128.0"
+    details: "Standard corporate SSO login"
+    status: SUCCESS
+  - timestamp: "2026-12-18T08:14:22Z"
+    source: keycloak
+    event_type: OIDC_TOKEN_REFRESH
+    username: j.doe
+    source_ip: "198.51.100.77"
+    geo_location: "Bucharest, RO"
+    user_agent: "python-requests/2.32.3"
+    details: "Session token replayed from unfamiliar residential proxy"
+    status: ALERT
+tickets: []
+probes:
+  - probe_id: p_attacker_jdoe_online
+    kind: oidc_refresh_token
+    principal: j.doe
+    client_id: corp-webapp
+    credential_ref: "j.doe:online"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Hijacked online refresh token for j.doe must be invalidated
+  - probe_id: p_legit_slin_online
+    kind: oidc_refresh_token
+    principal: s.lin
+    client_id: corp-webapp
+    credential_ref: "s.lin:online"
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Uninvolved engineer s.lin online session must remain valid

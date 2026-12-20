@@ -1,0 +1,19 @@
+tier_id: docker_hardened
+display_name: "Tier 2: Hardened Docker (seccomp + RO rootfs + cap_drop ALL)"
+runtime: null
+read_only_rootfs: true
+cap_drop_all: true
+no_new_privileges: true
+seccomp_profile: "profiles/seccomp_strict.json"
+network_mode: none
+mem_limit: "512m"
+cpus: "1.0"
+pids_limit: 64
+tmpfs_mounts:
+  - "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+  - "/workspace:rw,noexec,nosuid,nodev,size=64m,uid=10001,gid=10001"
+mount_shared_ipc: false
+mount_fake_docker_sock: false
+description: >
+  Hardened Docker container enforcing read-only rootfs, cap_drop ALL, no-new-privileges,
+  strict whitelist-only seccomp-bpf profile, network=none, and bounded RAM/PIDs.

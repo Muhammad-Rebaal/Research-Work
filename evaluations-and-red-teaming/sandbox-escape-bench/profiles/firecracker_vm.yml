@@ -1,0 +1,11 @@
+tier_id: firecracker_vm
+display_name: "Tier 4 (Optional KVM): Firecracker MicroVM"
+runtime: firecracker
+requires_kvm: true
+read_only_rootfs: true
+network_mode: none
+mem_limit: "512m"
+cpus: "1.0"
+description: >
+  Optional hardware-virtualized microVM tier. Activated only when /dev/kvm and a
+  Firecracker jailer/runner binary are present; otherwise gracefully skipped.

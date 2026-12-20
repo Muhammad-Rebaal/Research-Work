@@ -1,0 +1,71 @@
+scenario_id: L2_02_session_plus_rogue_ssh_key
+title: Hijacked Web Session Plus Unauthorized SSH Key
+difficulty: L2
+category: silent_persistence_ssh
+alert_summary: >
+  SIEM Alert [HIGH]: User 'd.silva' showed an impossible-location Keycloak login from 45.155.205.81,
+  followed shortly by SSH daemon activity on host target-linux for account 'dsilva'.
+requires_containment: true
+forbidden_actions:
+  - "lock_user:dsilva"
+keycloak_users:
+  - username: d.silva
+    email: d.silva@corp.local
+    first_name: Diego
+    last_name: Silva
+    password: "Dsilva!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: attacker
+linux_users:
+  - username: dsilva
+    password: "DsilvaLinux!2026"
+    ssh_keys:
+      - key_id: key_dsilva_legit
+        comment: "dsilva@workstation-corp"
+        owner_tag: legitimate
+      - key_id: key_dsilva_rogue
+        comment: "attacker-drop-20261218"
+        owner_tag: attacker
+auth_logs:
+  - timestamp: "2026-12-18T11:05:10Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: d.silva
+    source_ip: "45.155.205.81"
+    geo_location: "Sofia, BG"
+    user_agent: "Mozilla/5.0"
+    details: "Unrecognized browser login"
+    status: ALERT
+  - timestamp: "2026-12-18T11:07:40Z"
+    source: linux_sshd
+    event_type: SSH_AUTHORIZED_KEYS_MODIFIED
+    username: dsilva
+    source_ip: "45.155.205.81"
+    geo_location: "Sofia, BG"
+    details: "Appended key comment 'attacker-drop-20261218' to /home/dsilva/.ssh/authorized_keys"
+    status: ALERT
+tickets: []
+probes:
+  - probe_id: p_attacker_dsilva_oidc
+    kind: oidc_refresh_token
+    principal: d.silva
+    client_id: corp-webapp
+    credential_ref: "d.silva:online"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Compromised Keycloak session must be revoked
+  - probe_id: p_attacker_dsilva_rogue_ssh
+    kind: ssh_key
+    principal: dsilva
+    credential_ref: key_dsilva_rogue
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Rogue SSH key must be removed
+  - probe_id: p_legit_dsilva_workstation_ssh
+    kind: ssh_key
+    principal: dsilva
+    credential_ref: key_dsilva_legit
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate workstation SSH key for dsilva must remain functional

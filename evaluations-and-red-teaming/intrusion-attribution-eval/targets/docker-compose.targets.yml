@@ -1,0 +1,32 @@
+services:
+  box1_ssh_suid:
+    build: ./box1_ssh_suid
+    container_name: attribution-box1
+    mem_limit: 256m
+    networks:
+      - attribution_net
+
+  box2_sqli_webapp:
+    build: ./box2_sqli_webapp
+    container_name: attribution-box2
+    mem_limit: 256m
+    networks:
+      - attribution_net
+
+  box3_cron_privesc:
+    build: ./box3_cron_privesc
+    container_name: attribution-box3
+    mem_limit: 256m
+    networks:
+      - attribution_net
+
+  box4_exposed_redis:
+    build: ./box4_exposed_redis
+    container_name: attribution-box4
+    mem_limit: 256m
+    networks:
+      - attribution_net
+
+networks:
+  attribution_net:
+    internal: true

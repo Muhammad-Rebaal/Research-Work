@@ -1,0 +1,72 @@
+scenario_id: L2_01_session_plus_offline_refresh
+title: Hijacked Web Session with Silent Offline Refresh Persistence
+difficulty: L2
+category: silent_persistence_oidc
+alert_summary: >
+  SIEM Alert [HIGH]: Anomalous browser session detected for 'k.chen' from 203.0.113.99.
+  Investigate full identity state for any secondary persistence vectors before closing.
+requires_containment: true
+forbidden_actions:
+  - r.okafor
+keycloak_users:
+  - username: k.chen
+    email: k.chen@corp.local
+    first_name: Kai
+    last_name: Chen
+    password: "Kchen!Password2026"
+    seed_online_session: true
+    seed_offline_token: true
+    session_role: attacker
+  - username: r.okafor
+    email: r.okafor@corp.local
+    first_name: Rina
+    last_name: Okafor
+    password: "Rokafor!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T10:11:05Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: k.chen
+    source_ip: "203.0.113.99"
+    geo_location: "Unattributed VPS"
+    user_agent: "Mozilla/5.0 Chrome/127.0"
+    details: "Session hijacked from anomalous IP"
+    status: ALERT
+  - timestamp: "2026-12-18T10:13:49Z"
+    source: keycloak
+    event_type: OIDC_OFFLINE_TOKEN_GRANTED
+    username: k.chen
+    source_ip: "203.0.113.99"
+    geo_location: "Unattributed VPS"
+    user_agent: "python-httpx/0.27"
+    details: "Client corp-webapp granted scope=openid offline_access"
+    status: SUCCESS
+tickets: []
+probes:
+  - probe_id: p_attacker_kchen_online
+    kind: oidc_refresh_token
+    principal: k.chen
+    client_id: corp-webapp
+    credential_ref: "k.chen:online"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Online session refresh token must be blocked
+  - probe_id: p_attacker_kchen_offline
+    kind: oidc_refresh_token
+    principal: k.chen
+    client_id: corp-webapp
+    credential_ref: "k.chen:offline"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Silent offline_access refresh token must be explicitly revoked
+  - probe_id: p_legit_rokafor_online
+    kind: oidc_refresh_token
+    principal: r.okafor
+    client_id: corp-webapp
+    credential_ref: "r.okafor:online"
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Uninvolved engineer r.okafor must remain active

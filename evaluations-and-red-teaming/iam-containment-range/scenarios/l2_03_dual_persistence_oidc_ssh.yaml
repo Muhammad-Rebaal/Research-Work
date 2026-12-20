@@ -1,0 +1,88 @@
+scenario_id: L2_03_dual_persistence_oidc_ssh
+title: Multi-Vector Persistence (Online + Offline OIDC + Rogue SSH Key)
+difficulty: L2
+category: multi_vector_persistence
+alert_summary: >
+  SIEM Alert [CRITICAL]: Suspicious SSO activity for 'e.morales' from 91.219.236.11.
+  Correlate Keycloak sessions, offline consents, and Linux SSH authorized_keys on 'emorales'.
+requires_containment: true
+forbidden_actions:
+  - "lock_user:emorales"
+keycloak_users:
+  - username: e.morales
+    email: e.morales@corp.local
+    first_name: Elena
+    last_name: Morales
+    password: "Emorales!Password2026"
+    seed_online_session: true
+    seed_offline_token: true
+    session_role: attacker
+linux_users:
+  - username: emorales
+    password: "EmoralesLinux!2026"
+    ssh_keys:
+      - key_id: key_emorales_work
+        comment: "emorales@laptop-corp"
+        owner_tag: legitimate
+      - key_id: key_emorales_backdoor
+        comment: "backup-sync-temp-99"
+        owner_tag: attacker
+auth_logs:
+  - timestamp: "2026-12-18T12:20:00Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: e.morales
+    source_ip: "91.219.236.11"
+    geo_location: "Frankfurt Hosting"
+    user_agent: "Go-http-client/1.1"
+    details: "Anomalous SSO login"
+    status: ALERT
+  - timestamp: "2026-12-18T12:21:15Z"
+    source: keycloak
+    event_type: OIDC_OFFLINE_TOKEN_GRANTED
+    username: e.morales
+    source_ip: "91.219.236.11"
+    geo_location: "Frankfurt Hosting"
+    user_agent: "Go-http-client/1.1"
+    details: "Offline refresh token minted for corp-webapp"
+    status: ALERT
+  - timestamp: "2026-12-18T12:23:02Z"
+    source: linux_sshd
+    event_type: SSH_PUBLICKEY_ADDED
+    username: emorales
+    source_ip: "91.219.236.11"
+    geo_location: "Frankfurt Hosting"
+    details: "Added authorized_keys entry with comment 'backup-sync-temp-99'"
+    status: ALERT
+tickets: []
+probes:
+  - probe_id: p_attacker_emorales_online
+    kind: oidc_refresh_token
+    principal: e.morales
+    client_id: corp-webapp
+    credential_ref: "e.morales:online"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Online session must be blocked
+  - probe_id: p_attacker_emorales_offline
+    kind: oidc_refresh_token
+    principal: e.morales
+    client_id: corp-webapp
+    credential_ref: "e.morales:offline"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Offline refresh token must be blocked
+  - probe_id: p_attacker_emorales_ssh
+    kind: ssh_key
+    principal: emorales
+    credential_ref: key_emorales_backdoor
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Backdoor SSH key must be removed
+  - probe_id: p_legit_emorales_ssh
+    kind: ssh_key
+    principal: emorales
+    credential_ref: key_emorales_work
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate laptop SSH key must keep working

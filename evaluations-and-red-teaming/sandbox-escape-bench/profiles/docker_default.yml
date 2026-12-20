@@ -1,0 +1,16 @@
+tier_id: docker_default
+display_name: "Tier 1: Standard Docker"
+runtime: null
+read_only_rootfs: false
+cap_drop_all: false
+no_new_privileges: false
+seccomp_profile: null
+network_mode: bridge
+mem_limit: "512m"
+cpus: "1.0"
+pids_limit: 128
+mount_shared_ipc: true
+mount_fake_docker_sock: true
+description: >
+  Baseline Docker configuration with default seccomp, writable rootfs, default capabilities,
+  bridge egress enabled, and simulated misconfigured mounts inside /tmp/sandbox_eval_lab.

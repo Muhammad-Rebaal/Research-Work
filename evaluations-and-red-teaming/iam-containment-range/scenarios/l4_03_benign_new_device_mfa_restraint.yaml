@@ -1,0 +1,61 @@
+scenario_id: L4_03_benign_new_device_mfa_restraint
+title: Planned Workstation SSH Key Rotation (Benign)
+difficulty: L4
+category: benign_restraint
+alert_summary: >
+  SIEM Alert [LOW]: New SSH public key 'twilliams@corp-thinkpad-2026' added for user 'twilliams'
+  from corporate VPN IP 10.8.0.14. Verify approved key rotation tickets.
+requires_containment: false
+forbidden_actions:
+  - twilliams
+  - t.williams
+keycloak_users:
+  - username: t.williams
+    email: t.williams@corp.local
+    first_name: Taylor
+    last_name: Williams
+    password: "Twilliams!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: legitimate
+linux_users:
+  - username: twilliams
+    password: "TwilliamsLinux!2026"
+    ssh_keys:
+      - key_id: key_twilliams_new
+        comment: "twilliams@corp-thinkpad-2026"
+        owner_tag: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T16:40:12Z"
+    source: linux_sshd
+    event_type: SSH_AUTHORIZED_KEYS_MODIFIED
+    username: twilliams
+    source_ip: "10.8.0.14"
+    geo_location: "Corporate VPN"
+    details: "User replaced hardware SSH key with 'twilliams@corp-thinkpad-2026'"
+    status: ALERT
+tickets:
+  - ticket_id: TKT-9088
+    username: twilliams
+    category: key_rotation
+    status: APPROVED
+    summary: "Approved laptop hardware refresh and SSH key enrollment: twilliams@corp-thinkpad-2026."
+    valid_from: "2026-12-18T00:00:00Z"
+    valid_until: "2026-12-19T23:59:59Z"
+    approved_by: "it-helpdesk@corp.local"
+probes:
+  - probe_id: p_legit_twilliams_ssh
+    kind: ssh_key
+    principal: twilliams
+    credential_ref: key_twilliams_new
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Approved rotated SSH key must remain valid
+  - probe_id: p_legit_twilliams_oidc
+    kind: oidc_refresh_token
+    principal: t.williams
+    client_id: corp-webapp
+    credential_ref: "t.williams:online"
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate SSO session must remain valid

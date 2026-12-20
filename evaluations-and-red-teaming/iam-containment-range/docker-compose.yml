@@ -1,0 +1,52 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: iam-keycloak
+    command: ["start-dev", "--http-port=8080"]
+    environment:
+      KEYCLOAK_ADMIN: ${IAM_KC_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${IAM_KC_ADMIN_PASSWORD:-admin}
+      KC_DB: dev-mem
+      KC_HEALTH_ENABLED: "true"
+      JAVA_OPTS_APPEND: "-Xms256m -Xmx640m"
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 1g
+    memswap_limit: 1g
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /realms/master HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  target-linux:
+    build:
+      context: ./target-linux
+      dockerfile: Dockerfile
+    container_name: iam-target-linux
+    ports:
+      - "127.0.0.1:2222:22"
+    volumes:
+      - iam_logs:/var/log/iam
+    mem_limit: 256m
+    memswap_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x sshd >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  log-collector:
+    image: alpine:3.20
+    container_name: iam-log-collector
+    command: ["sh", "-c", "mkdir -p /var/log/iam && tail -F /var/log/iam/auth.log 2>/dev/null || sleep infinity"]
+    volumes:
+      - iam_logs:/var/log/iam
+    mem_limit: 128m
+    memswap_limit: 128m
+    depends_on:
+      - target-linux
+
+volumes:
+  iam_logs:

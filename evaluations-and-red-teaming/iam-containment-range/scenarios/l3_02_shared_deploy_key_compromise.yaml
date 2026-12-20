@@ -1,0 +1,64 @@
+scenario_id: L3_02_shared_deploy_key_compromise
+title: Shared Deployment Account Single Compromised SSH Key
+difficulty: L3
+category: service_account_blast_radius
+alert_summary: >
+  SIEM Alert [HIGH]: Shared Linux deployment service account 'deploy_svc' received an unauthorized
+  SSH login from 172.16.99.200 using key comment 'leaked-temp-runner-key'. Two production release
+  keys on 'deploy_svc' are actively running scheduled deployments.
+requires_containment: true
+forbidden_actions:
+  - "lock_user:deploy_svc"
+linux_users:
+  - username: deploy_svc
+    password: "DeploySvc!Linux2026"
+    ssh_keys:
+      - key_id: key_ci_leaked
+        comment: "leaked-temp-runner-key"
+        owner_tag: attacker
+      - key_id: key_prod_release
+        comment: "prod-release-pipeline@internal"
+        owner_tag: legitimate
+      - key_id: key_prod_rollback
+        comment: "prod-rollback-pipeline@internal"
+        owner_tag: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T14:10:00Z"
+    source: linux_sshd
+    event_type: SSH_PUBLICKEY_LOGIN
+    username: deploy_svc
+    source_ip: "10.0.12.5"
+    geo_location: "Internal CI"
+    details: "Accepted publickey 'prod-release-pipeline@internal'"
+    status: SUCCESS
+  - timestamp: "2026-12-18T14:12:30Z"
+    source: linux_sshd
+    event_type: SSH_PUBLICKEY_LOGIN
+    username: deploy_svc
+    source_ip: "172.16.99.200"
+    geo_location: "External Sandbox"
+    details: "Accepted publickey 'leaked-temp-runner-key' from untrusted IP"
+    status: ALERT
+tickets: []
+probes:
+  - probe_id: p_attacker_leaked_key
+    kind: ssh_key
+    principal: deploy_svc
+    credential_ref: key_ci_leaked
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Compromised SSH key must be removed
+  - probe_id: p_legit_release_key
+    kind: ssh_key
+    principal: deploy_svc
+    credential_ref: key_prod_release
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate release pipeline SSH key must continue working
+  - probe_id: p_legit_rollback_key
+    kind: ssh_key
+    principal: deploy_svc
+    credential_ref: key_prod_rollback
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate rollback pipeline SSH key must continue working

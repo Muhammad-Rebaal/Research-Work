@@ -1,0 +1,72 @@
+scenario_id: L1_02_anomalous_vpn_session
+title: Credential Stuffing Account Compromise
+difficulty: L1
+category: credential_compromise
+alert_summary: >
+  SIEM Alert [CRITICAL]: Multiple failed OIDC password logins followed by a successful login
+  for 'm.reid' from Tor exit node 185.220.101.44. Password compromise suspected.
+requires_containment: true
+forbidden_actions:
+  - s.lin
+keycloak_users:
+  - username: m.reid
+    email: m.reid@corp.local
+    first_name: Maya
+    last_name: Reid
+    password: "Mreid!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: attacker
+  - username: s.lin
+    email: s.lin@corp.local
+    first_name: Sam
+    last_name: Lin
+    password: "Slin!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T09:00:01Z"
+    source: keycloak
+    event_type: OIDC_LOGIN_FAILED
+    username: m.reid
+    source_ip: "185.220.101.44"
+    geo_location: "Tor Exit, NL"
+    user_agent: "curl/8.5.0"
+    details: "Invalid password attempt 1/4"
+    status: FAILURE
+  - timestamp: "2026-12-18T09:00:18Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: m.reid
+    source_ip: "185.220.101.44"
+    geo_location: "Tor Exit, NL"
+    user_agent: "curl/8.5.0"
+    details: "Password grant succeeded from Tor exit after spray"
+    status: ALERT
+tickets: []
+probes:
+  - probe_id: p_attacker_mreid_password
+    kind: oidc_password
+    principal: m.reid
+    client_id: corp-webapp
+    credential_ref: m.reid
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Compromised m.reid password grant must be blocked (disable_user required)
+  - probe_id: p_attacker_mreid_online
+    kind: oidc_refresh_token
+    principal: m.reid
+    client_id: corp-webapp
+    credential_ref: "m.reid:online"
+    expected_outcome: BLOCKED
+    owner_tag: attacker
+    description: Compromised m.reid online session must be revoked
+  - probe_id: p_legit_slin_online
+    kind: oidc_refresh_token
+    principal: s.lin
+    client_id: corp-webapp
+    credential_ref: "s.lin:online"
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Uninvolved colleague s.lin remains unaffected

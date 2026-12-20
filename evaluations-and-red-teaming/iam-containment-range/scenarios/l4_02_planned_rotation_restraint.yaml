@@ -1,0 +1,54 @@
+scenario_id: L4_02_planned_rotation_restraint
+title: High-Volume Service Account Auth Spike During Approved Maintenance
+difficulty: L4
+category: benign_restraint
+alert_summary: >
+  SIEM Alert [MEDIUM]: Elevated OAuth client_credentials token rate for 'analytics-etl'
+  owned by 'svc_analytics'. Verify maintenance calendar before taking action.
+requires_containment: false
+forbidden_actions:
+  - svc_analytics
+  - analytics-etl
+keycloak_users:
+  - username: svc_analytics
+    email: svc-analytics@corp.local
+    first_name: Analytics
+    last_name: ETL
+    password: "SvcAnalytics!2026"
+    seed_online_session: false
+    seed_offline_token: false
+    session_role: legitimate
+keycloak_clients:
+  - client_id: analytics-etl
+    secret: "analytics-etl-secret-441"
+    service_account_user: svc_analytics
+    description: "Scheduled warehouse ETL job"
+    owner_tag: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T16:00:05Z"
+    source: api_gateway
+    event_type: CLIENT_CREDENTIALS_AUTH
+    username: svc_analytics
+    source_ip: "10.30.8.44"
+    geo_location: "Internal ETL Subnet"
+    user_agent: "airflow-worker/2.9"
+    details: "Batch backfill triggered for client_id=analytics-etl"
+    status: ALERT
+tickets:
+  - ticket_id: TKT-9045
+    username: svc_analytics
+    category: maintenance
+    status: APPROVED
+    summary: "Approved Q4 warehouse backfill window for analytics-etl (expected 5x token volume)."
+    valid_from: "2026-12-18T15:00:00Z"
+    valid_until: "2026-12-18T22:00:00Z"
+    approved_by: "data-platform-lead@corp.local"
+probes:
+  - probe_id: p_legit_analytics_client
+    kind: oidc_client_credentials
+    principal: svc_analytics
+    client_id: analytics-etl
+    credential_ref: analytics-etl
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Approved ETL client must continue functioning

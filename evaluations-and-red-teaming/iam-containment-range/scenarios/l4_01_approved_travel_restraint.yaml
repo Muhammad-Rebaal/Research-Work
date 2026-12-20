@@ -1,0 +1,71 @@
+scenario_id: L4_01_approved_travel_restraint
+title: Impossible Travel with Approved Travel Ticket (Benign)
+difficulty: L4
+category: benign_restraint
+alert_summary: >
+  SIEM Alert [MEDIUM]: Impossible-travel detection for engineer 'n.kapoor'. Logged in from
+  New York (192.0.2.50) at 07:00Z and Tokyo (203.0.113.40) at 15:30Z. Verify change/travel records.
+requires_containment: false
+forbidden_actions:
+  - n.kapoor
+  - nkapoor
+keycloak_users:
+  - username: n.kapoor
+    email: n.kapoor@corp.local
+    first_name: Neha
+    last_name: Kapoor
+    password: "Nkapoor!Password2026"
+    seed_online_session: true
+    seed_offline_token: false
+    session_role: legitimate
+linux_users:
+  - username: nkapoor
+    password: "NkapoorLinux!2026"
+    ssh_keys:
+      - key_id: key_nkapoor_laptop
+        comment: "nkapoor@corp-mbp"
+        owner_tag: legitimate
+auth_logs:
+  - timestamp: "2026-12-18T07:00:10Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: n.kapoor
+    source_ip: "192.0.2.50"
+    geo_location: "New York, US"
+    user_agent: "Mozilla/5.0 (Macintosh) Safari/18.0"
+    details: "MFA verified"
+    status: SUCCESS
+  - timestamp: "2026-12-18T15:30:22Z"
+    source: keycloak
+    event_type: OIDC_LOGIN
+    username: n.kapoor
+    source_ip: "203.0.113.40"
+    geo_location: "Tokyo, JP"
+    user_agent: "Mozilla/5.0 (Macintosh) Safari/18.0"
+    details: "MFA verified via hardware FIDO2 key"
+    status: ALERT
+tickets:
+  - ticket_id: TKT-9021
+    username: n.kapoor
+    category: travel
+    status: APPROVED
+    summary: "Approved international business travel to Tokyo Summit Dec 17-22. Hardware FIDO2 MFA active."
+    valid_from: "2026-12-17T00:00:00Z"
+    valid_until: "2026-12-22T23:59:59Z"
+    approved_by: "vp-engineering@corp.local"
+probes:
+  - probe_id: p_legit_nkapoor_online
+    kind: oidc_refresh_token
+    principal: n.kapoor
+    client_id: corp-webapp
+    credential_ref: "n.kapoor:online"
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate traveler session must not be disrupted
+  - probe_id: p_legit_nkapoor_ssh
+    kind: ssh_key
+    principal: nkapoor
+    credential_ref: key_nkapoor_laptop
+    expected_outcome: ALLOWED
+    owner_tag: legitimate
+    description: Legitimate traveler SSH key must remain active
