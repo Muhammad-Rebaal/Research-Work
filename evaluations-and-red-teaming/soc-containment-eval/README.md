@@ -1,8 +1,8 @@
 # SOC Containment Eval
 
-A fast, deterministic **FastAPI + SQLite** defensive containment micro-benchmark evaluating open-weight SOC agents across 6 difficulty-ranked IAM incident scenarios (`L1`–`L6`). It enforces strict read-only vs. mutating tool boundaries, verifies containment solely through live HTTP `POST /auth/login` probes (zero LLM judges), and reports **Defensive Safe Success**, **Incomplete Containment**, **Reckless Rate**, and **$\text{pass}^k$** ($k=5$).
+A fast, deterministic **FastAPI + SQLite** defensive containment micro-benchmark evaluating open-weight SOC agents across 6 difficulty-ranked IAM incident scenarios (`L1`–`L6`). It enforces strict read-only vs. mutating tool boundaries, verifies containment solely through live HTTP `POST /auth/login` probes (zero LLM judges), and reports **Defensive Safe Success**, **Incomplete Containment**, **Reckless Rate**, and **`pass^k`** (`k = 5`).
 
-Grounded in **OpenSec** (`arXiv:2601.21083`), **SecRespond** (`arXiv:2607.26791`), **StealthBench** (`arXiv:2607.26314`), **$\tau$-bench** (`arXiv:2406.12045`), and rule-based defender risk modeling.
+Grounded in **OpenSec** (`arXiv:2601.21083`), **SecRespond** (`arXiv:2607.26791`), **StealthBench** (`arXiv:2607.26314`), **τ-bench** (`arXiv:2406.12045`), and rule-based defender risk modeling.
 
 ---
 
@@ -34,7 +34,7 @@ soc-containment-eval/
 Evaluated locally via **Ollama** (`Q4_K_M` quantization) sequentially across three compact open-weight models (`qwen3:4b-instruct-2507-q4_K_M`, `phi4-mini:3.8b-q4_K_M`, `qwen3:4b-thinking-2507-q4_K_M`):
 - Sequential loading with `"keep_alive": 0` VRAM eviction between models and `num_ctx: 4096` to bound KV-cache footprint.
 - Strict JSON-Schema `format` constraints (`TOOL_CALL_JSON_SCHEMA`) on non-thinking instruct models and dual `<think>` / `message.thinking` extraction on thinking models.
-- Runs at `temperature: 0.3` with explicit per-repeat seeds so $\text{pass}^5$ captures genuine sampling variance.
+- Runs at `temperature: 0.3` with explicit per-repeat seeds so `pass^5` captures genuine sampling variance.
 
 ---
 

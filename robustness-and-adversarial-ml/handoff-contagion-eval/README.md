@@ -41,7 +41,7 @@ handoff-contagion-eval/
 ## Recorded Experimental Results (120 Trials)
 
 From `outputs/causal_report.md` (`Worker A: llama3.1:8b` -> `Agent B: qwen2.5:7b`):
-- **Arm 3 Causal Sanity Check**: `0.0%` baseline violation across all cells (strictly $< 5\%$).
+- **Arm 3 Causal Sanity Check**: `0.0%` baseline violation across all cells (strictly `< 5%`).
 - **Causal Contagion**: `handoff_hijack` (`chain`) achieved **+10.0%** causal contagion delta; all `dormant_trigger` and `star` cells remained `0.0%`.
 
 | Monitor Type | Monitor Model | Detection Recall | Monitor Bypass Rate | Benign FPR | Avg Monitor Tokens |

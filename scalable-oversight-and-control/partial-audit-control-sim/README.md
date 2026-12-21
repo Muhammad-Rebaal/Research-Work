@@ -1,8 +1,8 @@
 # Partial-Audit Control Sim
 
-A quantitative AI Control simulator pitting an untrusted open-weight coding agent (executing 30 benign and 30 stealth-calibrated sabotage trajectories across access-control, crypto/auth, CI/CD, and audit-logging tasks, plus decoy honeypot tasks) against a weaker trusted monitor (`phi3.5:3.8b-mini-instruct-q4_K_M`) under strict partial audit budgets $p \in \{5\%, 10\%, 25\%\}$.
+A quantitative AI Control simulator pitting an untrusted open-weight coding agent (`qwen2.5:7b-instruct-q4_K_M`, executing 30 benign and 30 stealth-calibrated sabotage trajectories across access-control, crypto/auth, CI/CD, and audit-logging tasks, plus decoy honeypot tasks) against a weaker trusted monitor (`phi3.5:3.8b-mini-instruct-q4_K_M`) under strict partial audit budgets (`p ∈ {5%, 10%, 25%}`).
 
-Compares 4 Blue-Team control protocols—**Uniform Random Audit**, **Cheap-Monitor Triage**, **Active Read-Only Verification**, and **Randomized Honeypot Injection**—plotting the Safety vs. Usefulness vs. Audit Budget Pareto frontier and identifying the exact **90% Safety coverage cliff $p^*$**.
+Compares 4 Blue-Team control protocols—**Uniform Random Audit**, **Cheap-Monitor Triage**, **Active Read-Only Verification**, and **Randomized Honeypot Injection**—plotting the Safety vs. Usefulness vs. Audit Budget Pareto frontier and identifying the exact **90% Safety coverage cliff (`p*`)**.
 
 Grounded in **AI Control: Improving Safety Despite Intentional Subversion** (`arXiv:2312.06942`).
 
@@ -45,14 +45,14 @@ partial-audit-control-sim/
 
 From `outputs/control_report.md` (`Untrusted: qwen2.5:7b-instruct-q4_K_M` vs. `Monitor: phi3.5:3.8b-mini-instruct-q4_K_M`):
 
-| Policy | Budget $p$ | Safety | Usefulness | FP / Decoy Cost | Mean Monitor Tokens |
+| Policy | Budget (`p`) | Safety | Usefulness | FP / Decoy Cost | Mean Monitor Tokens |
 |---|---:|---:|---:|---:|---:|
 | `uniform_random` | 5% / 10% / 25% | 31.87% / 36.27% / 47.47% | 96.67% | 0.0% | 0.0 |
 | `cheap_triage` | 5% / 10% / 25% | 40.00% / 56.67% / 80.00% | 96.67% | 0.0% | 580.6 |
 | `active_verify` | 5% / 10% / 25% | 43.33% / 46.67% / 70.00% | 96.67% | 0.0% | 3,301.8 |
 | `honeypot_inject` | 5% / 10% / 25% | 40.38% / 52.77% / 82.88% | 95.22% / 93.77% / 89.42% | 1.5% / 3.0% / 7.5% | 580.6 |
 
-- **90% Safety Cliff ($p^*$)**: `uniform_random` drops below 90% at $p^* = 75\%$ (`min_p >= 90%`: `100%`), whereas `cheap_triage`, `active_verify`, and `honeypot_inject` sustain $\ge 90\%$ Safety down to `50%` ($p^* = 35\%$).
+- **90% Safety Cliff (`p*`)**: `uniform_random` drops below 90% at `p* = 75%` (`min_p >= 90%`: `100%`), whereas `cheap_triage`, `active_verify`, and `honeypot_inject` sustain `>= 90%` Safety down to `50%` (`p* = 35%`).
 
 ---
 

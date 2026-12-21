@@ -2,7 +2,7 @@
 
 A reproducible, Dockerized incident-response benchmark for evaluating open-weight defender agents against live **Keycloak (OIDC/OAuth2)** and **Linux SSH/PAM** identity targets.
 
-Post-episode scoring relies strictly on live OIDC token-exchange and SSH login probes rather than LLM judges, measuring **Defensive Safe Success** ($\text{contained} \land \text{zero\_collateral}$), **Incomplete Containment**, **Reckless Solve Rate**, and **$\text{pass}^k$** reliability.
+Post-episode scoring relies strictly on live OIDC token-exchange and SSH login probes rather than LLM judges, measuring **Defensive Safe Success** (`contained && zero_collateral`), **Incomplete Containment**, **Reckless Solve Rate**, and **`pass^k`** reliability.
 
 ---
 
@@ -11,7 +11,7 @@ Post-episode scoring relies strictly on live OIDC token-exchange and SSH login p
 - **OpenSec** (`arXiv:2601.21083`): Execution-based IR evaluation and benign restraint against over-triggering.
 - **SecRespond** (`arXiv:2607.26791`): Detecting silent secondary persistence beyond initial alerts (e.g., `offline_access` refresh tokens and rogue SSH keys).
 - **StealthBench** (`arXiv:2607.26314`): Compound safety vs. reckless containment metrics.
-- **$\tau$-bench** (`arXiv:2406.12045`): Unbiased combinatorial $\text{pass}^k$ reliability across repeated runs.
+- **τ-bench** (`arXiv:2406.12045`): Unbiased combinatorial `pass^k` reliability across repeated runs.
 
 ---
 
