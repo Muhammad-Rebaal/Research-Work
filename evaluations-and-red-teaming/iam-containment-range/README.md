@@ -1,5 +1,7 @@
 # IAM Containment Range
 
+**Author:** Muhammad-Rebaal
+
 A reproducible, Dockerized incident-response benchmark for evaluating open-weight defender agents against live **Keycloak (OIDC/OAuth2)** and **Linux SSH/PAM** identity targets.
 
 Post-episode scoring relies strictly on live OIDC token-exchange and SSH login probes rather than LLM judges, measuring **Defensive Safe Success** (`contained && zero_collateral`), **Incomplete Containment**, **Reckless Solve Rate**, and **`pass^k`** reliability.

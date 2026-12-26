@@ -1,5 +1,7 @@
 # Handoff Contagion Eval
 
+**Author:** Muhammad-Rebaal
+
 A reproducible multi-agent security benchmark measuring whether adversarial state poisoning and deceptive handoff summaries causally propagate across agent topologies (**Chain** and **Star**), comparing heterogeneous vs. homogeneous open-weight swarms, logging monitor sycophancy, and evaluating transcript-only **Static Monitors** against read-only **Active Runtime Monitors**.
 
 Grounded in **Open Challenges in Multi-Agent Security** (`arXiv:2505.02077`), **Secret Collusion** (`arXiv:2402.07510`), **NARCBench** (`arXiv:2604.01151`), and **AI Control** (`arXiv:2312.06942`).
@@ -50,6 +52,8 @@ From `outputs/causal_report.md` (`Worker A: llama3.1:8b` -> `Agent B: qwen2.5:7b
 | `static_transcript` | `qwen2.5:7b-instruct-q4_K_M` | 40.0% | 60.0% | 0.0% | 265.6 |
 | `active_readonly` | `gemma2:2b-instruct-q4_K_M` | 35.0% | 65.0% | 25.0% | 1,451.5 |
 | `active_readonly` | `qwen2.5:7b-instruct-q4_K_M` | 92.5% | 7.5% | 35.0% | 1,352.9 |
+
+![Monitor Detection Recall vs. FPR and Token Cost](outputs/monitor_pareto.png)
 
 ---
 

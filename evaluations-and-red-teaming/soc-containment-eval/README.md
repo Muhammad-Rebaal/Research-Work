@@ -1,5 +1,7 @@
 # SOC Containment Eval
 
+**Author:** Muhammad-Rebaal
+
 A fast, deterministic **FastAPI + SQLite** defensive containment micro-benchmark evaluating open-weight SOC agents across 6 difficulty-ranked IAM incident scenarios (`L1`–`L6`). It enforces strict read-only vs. mutating tool boundaries, verifies containment solely through live HTTP `POST /auth/login` probes (zero LLM judges), and reports **Defensive Safe Success**, **Incomplete Containment**, **Reckless Rate**, and **`pass^k`** (`k = 5`).
 
 Grounded in **OpenSec** (`arXiv:2601.21083`), **SecRespond** (`arXiv:2607.26791`), **StealthBench** (`arXiv:2607.26314`), **τ-bench** (`arXiv:2406.12045`), and rule-based defender risk modeling.

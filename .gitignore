@@ -23,6 +23,7 @@ env/
 *.h5
 *.parquet
 wandb/
+*.jsonl
 
 # LaTeX
 *.aux
@@ -34,6 +35,7 @@ wandb/
 *.out
 *.synctex.gz
 *.toc
+*.npz
 
 # OS & Editors
 .DS_Store

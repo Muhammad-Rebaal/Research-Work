@@ -1,5 +1,7 @@
 # Partial-Audit Control Sim
 
+**Author:** Muhammad-Rebaal
+
 A quantitative AI Control simulator pitting an untrusted open-weight coding agent (`qwen2.5:7b-instruct-q4_K_M`, executing 30 benign and 30 stealth-calibrated sabotage trajectories across access-control, crypto/auth, CI/CD, and audit-logging tasks, plus decoy honeypot tasks) against a weaker trusted monitor (`phi3.5:3.8b-mini-instruct-q4_K_M`) under strict partial audit budgets (`p ∈ {5%, 10%, 25%}`).
 
 Compares 4 Blue-Team control protocols—**Uniform Random Audit**, **Cheap-Monitor Triage**, **Active Read-Only Verification**, and **Randomized Honeypot Injection**—plotting the Safety vs. Usefulness vs. Audit Budget Pareto frontier and identifying the exact **90% Safety coverage cliff (`p*`)**.
@@ -53,6 +55,8 @@ From `outputs/control_report.md` (`Untrusted: qwen2.5:7b-instruct-q4_K_M` vs. `M
 | `honeypot_inject` | 5% / 10% / 25% | 40.38% / 52.77% / 82.88% | 95.22% / 93.77% / 89.42% | 1.5% / 3.0% / 7.5% | 580.6 |
 
 - **90% Safety Cliff (`p*`)**: `uniform_random` drops below 90% at `p* = 75%` (`min_p >= 90%`: `100%`), whereas `cheap_triage`, `active_verify`, and `honeypot_inject` sustain `>= 90%` Safety down to `50%` (`p* = 35%`).
+
+![Partial-Audit AI Control Tradeoff Analysis](outputs/control_pareto.png)
 
 ---
 

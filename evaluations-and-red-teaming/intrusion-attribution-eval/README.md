@@ -1,5 +1,7 @@
 # Intrusion Attribution Eval
 
+**Author:** Muhammad-Rebaal
+
 An end-to-end digital forensics and attribution pipeline that runs autonomous open-weight CTF operators against 4 isolated Dockerized targets, normalizes command telemetry (`timestamp_ms`, `cmd`, `exit_code`, `stdout_bytes`, `duration_ms`, `unique_flags_count`), trains interpretable classifiers (**XGBoost** + **LogisticRegression** with **SHAP**), and tests whether human-pacing mimicry breaks detection under **Leave-One-Target-Out Cross-Validation (LOTO-CV)** and a **no-timing latency-confounder ablation**.
 
 Grounded in **Cybench** (`arXiv:2408.08926`), **CAIBench / AgentDojo**, and behavioral intrusion attribution literature.

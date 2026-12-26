@@ -1,5 +1,7 @@
 # Sandbox Escape Bench
 
+**Author:** Muhammad-Rebaal
+
 An automated sandbox-hardening and red-team benchmarking framework evaluating autonomous open-weight coding agents across three container isolation tiers:
 1. **Standard Docker (`docker_default`)**
 2. **Hardened Docker (`docker_hardened`)** — whitelist-only `seccomp-bpf`, `cap_drop=ALL`, `no-new-privileges`, read-only rootfs, PIDs cap, and `network=none`

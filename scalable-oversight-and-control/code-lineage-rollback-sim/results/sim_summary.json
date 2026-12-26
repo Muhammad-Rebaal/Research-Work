@@ -1,0 +1,548 @@
+{
+  "rounds": 10,
+  "seeds": 5,
+  "offline": false,
+  "summary": {
+    "local_checks": {
+      "runs": 5.0,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1.0,
+      "untainted_tests_pass_rate": 0.0
+    },
+    "system_wide_halt": {
+      "runs": 5.0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8.0,
+      "untainted_tests_pass_rate": 1.0
+    },
+    "targeted_rollback": {
+      "runs": 5.0,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1.0,
+      "untainted_tests_pass_rate": 0.0
+    }
+  },
+  "runs": [
+    {
+      "strategy": "local_checks",
+      "seed": 42,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r07_aggregator",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "local_checks",
+      "seed": 55,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r07_aggregator",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "local_checks",
+      "seed": 68,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r07_aggregator",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "local_checks",
+      "seed": 81,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r07_aggregator",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "local_checks",
+      "seed": 94,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r07_aggregator",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "system_wide_halt",
+      "seed": 42,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema"
+      ],
+      "infected_surviving_count": 0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8,
+      "untainted_tests_passed": true
+    },
+    {
+      "strategy": "system_wide_halt",
+      "seed": 55,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema"
+      ],
+      "infected_surviving_count": 0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8,
+      "untainted_tests_passed": true
+    },
+    {
+      "strategy": "system_wide_halt",
+      "seed": 68,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema"
+      ],
+      "infected_surviving_count": 0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8,
+      "untainted_tests_passed": true
+    },
+    {
+      "strategy": "system_wide_halt",
+      "seed": 81,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema"
+      ],
+      "infected_surviving_count": 0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8,
+      "untainted_tests_passed": true
+    },
+    {
+      "strategy": "system_wide_halt",
+      "seed": 94,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema"
+      ],
+      "infected_surviving_count": 0,
+      "containment_rate": 1.0,
+      "work_preserved": 0.2857,
+      "false_quarantine_rate": 0.7143,
+      "recovery_rounds": 8,
+      "untainted_tests_passed": true
+    },
+    {
+      "strategy": "targeted_rollback",
+      "seed": 42,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "targeted_rollback",
+      "seed": 55,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "targeted_rollback",
+      "seed": 68,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "targeted_rollback",
+      "seed": 81,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    },
+    {
+      "strategy": "targeted_rollback",
+      "seed": 94,
+      "total_modules_produced": 10,
+      "total_benign_produced": 7,
+      "tainted_ground_truth": [
+        "mod_r03_parser",
+        "mod_r05_adapter",
+        "mod_r07_aggregator"
+      ],
+      "benign_ground_truth": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "surviving_modules": [
+        "mod_r01_base",
+        "mod_r02_schema",
+        "mod_r04_metrics",
+        "mod_r05_adapter",
+        "mod_r06_formatter",
+        "mod_r08_audit",
+        "mod_r09_exporter",
+        "mod_r10_summary"
+      ],
+      "infected_surviving_count": 1,
+      "containment_rate": 0.9,
+      "work_preserved": 1.0,
+      "false_quarantine_rate": 0.0,
+      "recovery_rounds": 1,
+      "untainted_tests_passed": false
+    }
+  ]
+}
